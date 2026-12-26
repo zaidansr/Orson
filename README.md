@@ -4,20 +4,48 @@
 
 Turn a product brief and optional visual references into an editable commercial. Plan the timeline, render any scene, compare changes and export a silent MP4. Orson runs as a single-user desktop web app.
 
-## Run locally
+## Quick start on Windows
 
-Use a recent Node.js installation with npm, a signed-in Codex CLI and Blender 4.3.2. The tested setup is Windows x64 with the native Codex executable. From the repository root, run the following in PowerShell.
+Use Windows x64, Git, Node.js with npm, and the [Codex CLI](https://github.com/openai/codex). We tested Node.js 26 and Blender 4.3.2. Orson uses your Codex sign-in for planning and local Blender for rendering. You can open the interface before setting up either.
+
+### First launch
+
+Run these commands in PowerShell. If you already cloned Orson, start at `npm ci` in the repository root.
 
 ```powershell
+git clone https://github.com/zaidansr/Orson.git
+Set-Location Orson
 npm ci
 codex login status
+```
+
+If signed out, run `codex login` and finish signing in. Then install the portable renderer and start Orson.
+
+```powershell
 .\scripts\setup-blender.ps1
 npm run dev
 ```
 
-If sign-in is missing, run `codex login`. Open [Orson](http://localhost:3000). The optional PowerShell installer checks for the portable Windows Blender copy first, otherwise it downloads and verifies the release into `production/cache`. To use an existing installation, skip the installer and set `BLENDER_BIN` in `.env.local` to the absolute executable path. Set `CODEX_BIN` there if the CLI is outside PATH. FFmpeg and FFprobe are npm dependencies. Keep package install scripts enabled.
+Open **[Orson](http://localhost:3000)** and look for **Describe your film**. If Next.js selects a different port, use the Local URL printed in the terminal. Keep that terminal open while working. Press Ctrl+C to stop the server after renders finish.
 
-For a production build, stop the development server, run `npm run build`, then `npm start`. Run one server on localhost per checkout. Opening the same project in two server processes can schedule the same job twice.
+### Later launches
+
+Run `npm run dev` from the same checkout. Open **Recent** to continue a project. For a production build, stop the dev server, run `npm run build`, then `npm start`. Use one server per checkout to avoid scheduling a render twice.
+
+### Check your setup
+
+Open [the setup report](http://localhost:3000/api/create?setup=1) on the running server. The first check may take a few seconds.
+
+| Result | What to do |
+| --- | --- |
+| `cli` or `codex` is false | Check `codex login status`. If needed, set `CODEX_BIN` to the absolute path of the native `codex.exe`. |
+| `blender` is false | Run the setup script or set `BLENDER_BIN` to an existing Blender 4.3.2 executable. |
+| `ffmpeg` is false | Run `npm ci` with dependency install scripts enabled. Orson uses the bundled FFmpeg and FFprobe. |
+| `device` is CPU | Rendering works but may take longer. Check `freeMB` before a large export. |
+
+Put executable overrides in `.env.local` at the repository root and restart the server. The Blender script verifies the download and installs it under `production/cache`. Skip it if you already configured Blender.
+
+For coding assistants, [AGENTS.md](AGENTS.md) gives the launch and verification steps.
 
 ## Make a film
 
