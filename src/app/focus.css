@@ -1,0 +1,31 @@
+﻿.watch{height:100dvh;min-height:360px;background:#101112;color:#eee;font-size:14px;display:flex;flex-direction:column;align-items:center;padding:0 clamp(12px,3vw,52px) 20px;gap:12px}
+.watch header,.watch button,.watch a,.watch .transport,.watch footer,.watch form,.watch footer span{display:flex;align-items:center;gap:10px}
+.watch header{height:62px;width:100%;position:relative;z-index:5}
+.watch strong{font-size:18px;letter-spacing:-.6px}
+.watch .title{margin-right:auto;padding-left:16px;color:#a7aaa9;border-left:1px solid #393b3a;margin-left:8px}
+.watch button,.watch a,.watch select{padding:9px;border-radius:9px;cursor:pointer;color:#ddd}
+.watch :is(a,button,select):hover{background:#333}
+.watch :disabled{opacity:.45;cursor:default}
+.watch .versions{position:absolute;right:0;top:90%;background:#202222;padding:6px;max-height:55vh;overflow:auto;border-radius:14px;box-shadow:0 8px 34px #0009;width:min(330px,90vw)}
+.versions button{width:100%;font-variant-numeric:tabular-nums}
+.versions span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.screen{flex:1;min-height:0;width:100%;display:grid;place-items:center;container-type:size}
+.frame{width:min(100cqw,177.7777cqh);aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:10px;background:black}
+.frame video,.wipe{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.frame video+video{pointer-events:none}
+.frame span{position:absolute;top:12px;background:#0009;padding:4px 9px;border-radius:6px;font-size:12px}
+.before{left:12px}.after{right:12px}
+.divider{position:absolute;inset-block:0;width:2px;background:white;box-shadow:0 0 5px #0007}
+.divider:after{content:'↔';display:grid;place-items:center;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:100%;width:34px;height:34px;background:white;color:#111;font-size:19px}
+.watch .wipe{opacity:0;cursor:ew-resize}
+.watch .transport{width:min(100%,calc((100dvh - 200px)*1.778));font:12px monospace;color:#bbb}
+.transport input{accent-color:#cfe7d3;flex:1;min-width:0;height:4px;cursor:pointer}
+.watch footer{min-height:56px;max-width:100%}
+.watch form{background:#1e2021;border:1px solid #383a39;padding:6px 8px;border-radius:16px;color:#aaa;max-width:92vw}
+.watch footer span{padding:0 10px}
+.watch select{background:#292c2b;max-width:35vw}
+.watch form input{min-width:0;width:min(36vw,410px);padding:6px;outline:none}
+.watch form:focus-within{border-color:#718379}
+.watch button.accent{background:#d9f1dd;color:#101712;font-weight:600}
+.watch [role=alert]{color:#ffc1ac;font-size:13px}
+@media(max-width:550px){.watch{font-size:12px;gap:6px}.watch form{gap:3px}.watch form input{flex:1}.watch header{height:48px}.watch footer{width:100%;justify-content:center}}

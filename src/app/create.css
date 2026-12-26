@@ -1,0 +1,443 @@
+.studio {
+  --line: rgba(246, 243, 230, 0.1);
+  --quiet: #aaa9a3;
+  --mint: #d6f4d9;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #101112;
+  color: #f1ede4;
+  font:
+    13px/1.45 var(--font-inter),
+    system-ui,
+    sans-serif;
+}
+.studio-head,
+.studio .cluster,
+.studio .transport,
+.studio .job-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.studio-head {
+  height: 58px;
+  flex-shrink: 0;
+  padding: 0 19px;
+  border-bottom: 1px solid var(--line);
+}
+.studio .fill {
+  flex: 1;
+}
+.studio :is(button, a):not([class^='tl-'], [class^='ref-']) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #cecfc9;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.studio :is(button, a):not([class^='tl-'], [class^='ref-']):hover {
+  background: #262827;
+  color: white;
+}
+.studio :is(button, a).main-action {
+  background: var(--mint);
+  color: #122117;
+  font-weight: 600;
+  padding: 10px 15px;
+}
+.studio :is(button, a).main-action:hover {
+  background: #edffef;
+  color: #0c2616;
+}
+.studio :disabled {
+  opacity: 0.45;
+  cursor: default !important;
+}
+.studio :focus-visible {
+  outline: 2px solid #9ddcac;
+  outline-offset: 2px;
+}
+.studio-head strong {
+  font-size: 17px;
+  letter-spacing: -0.6px;
+  color: #f1ede4;
+}
+.studio .project-title span,
+.studio .activity span {
+  max-width: 28vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.studio .activity span {
+  max-width: 18vw;
+  font-size: 12px;
+  color: var(--quiet);
+}
+.studio-head .project-title {
+  border-left: 1px solid var(--line);
+  padding-left: 18px !important;
+  border-radius: 0 !important;
+}
+.studio .cluster {
+  justify-content: space-between;
+}
+.studio .workbench {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 25vw, 370px);
+}
+.studio .direction {
+  min-width: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: #151617;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.studio .direction > * {
+  flex-shrink: 0;
+}
+.studio .direction small {
+  font:
+    11px var(--font-jetbrains-mono),
+    monospace;
+  letter-spacing: 1px;
+  color: var(--quiet);
+}
+.studio h2 {
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.studio .direction .scene-name {
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  font-weight: 550;
+  margin-top: -10px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 4px;
+  text-overflow: ellipsis;
+}
+.studio .direction .scene-name:disabled {
+  opacity: 1;
+}
+.studio .direction .scene-name:focus {
+  outline: 0;
+  box-shadow: 0 1px 0 var(--mint);
+}
+.studio :is(textarea, select, input[type='number']) {
+  background: #0f1011;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font: inherit;
+  color: #e4e3dd;
+  padding: 10px 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+.studio textarea {
+  resize: vertical;
+  line-height: 1.65;
+  width: 100%;
+}
+.studio textarea.scene-copy {
+  height: clamp(110px, 27vh, 340px);
+  min-height: 80px;
+}
+.studio input[type='number'] {
+  width: 80px;
+}
+.studio input {
+  accent-color: var(--mint);
+}
+.studio :is(summary, label, select) {
+  cursor: pointer;
+}
+.studio summary {
+  color: #b4b8b1;
+  font-size: 12px;
+}
+.studio .direction p,
+.studio-modal p {
+  color: var(--quiet);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.studio .subtle-actions {
+  font-size: 11px;
+  gap: 0;
+}
+.studio .subtle-actions button {
+  padding: 7px 3px !important;
+}
+.studio .problem {
+  align-self: center;
+  max-width: 96%;
+  white-space: normal !important;
+  color: #ffc8b8 !important;
+  font-size: 12px;
+}
+.studio .monitor {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 22px 8px;
+  gap: 10px;
+}
+.stage-space {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.film-frame {
+  position: relative;
+  overflow: hidden;
+  background: #090a0a;
+  border-radius: 8px;
+}
+.film-frame :is(video, img, canvas, .wipe) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.film-frame .pickable {
+  cursor: crosshair;
+}
+.part-highlight,
+.film-frame .chip {
+  pointer-events: none;
+}
+.film-frame .chip {
+  position: absolute;
+  top: 12px;
+  border-radius: 6px;
+  padding: 4px 9px;
+  background: #070909aa;
+  color: #eeeee9;
+  font-size: 11px;
+}
+.film-frame .before {
+  left: 12px;
+}
+.film-frame .after {
+  right: 12px;
+}
+.film-frame .divider {
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  background: white;
+  box-shadow: 0 0 6px #0005;
+}
+.film-frame .divider:after {
+  content: '↔';
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 100%;
+  display: grid;
+  place-items: center;
+  background: white;
+  color: #151617;
+  width: 32px;
+  height: 32px;
+  font-size: 19px;
+}
+.film-frame .wipe {
+  opacity: 0;
+  cursor: ew-resize;
+}
+.studio button.back-to-take {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #080909c9;
+  color: white;
+  font-size: 12px;
+}
+.studio .empty-screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+}
+.empty-screen strong {
+  font-weight: 500;
+  letter-spacing: -0.6px;
+  font-size: clamp(20px, 4cqw, 40px);
+}
+.empty-screen span,
+.empty-screen small {
+  color: #9ea59d;
+}
+.studio .transport {
+  gap: 5px;
+  min-height: 35px;
+  font-size: 12px;
+}
+.studio .transport button {
+  padding: 8px !important;
+}
+.studio output {
+  font:
+    11px var(--font-jetbrains-mono),
+    monospace;
+  color: #b0b1ab;
+}
+.studio .transport input {
+  margin: 0 8px;
+  cursor: pointer;
+  flex: 1;
+  min-width: 30px;
+  height: 4px;
+}
+.studio-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  background: #191a1b;
+  color: inherit;
+  box-shadow: 0 28px 90px #0009;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  width: min(520px, 96vw);
+  max-height: 88dvh;
+  overflow: auto;
+}
+.studio-modal::backdrop {
+  background: #050606aa;
+  backdrop-filter: blur(5px);
+}
+.studio-modal article {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  gap: 16px;
+}
+.studio-modal .job-row {
+  white-space: normal !important;
+  border-top: 1px solid var(--line);
+  padding: 12px 0 0 !important;
+  overflow-wrap: anywhere;
+}
+.studio-modal .job-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.studio-modal p[role='alert'] {
+  color: #ffc3ad;
+}
+.studio-modal progress {
+  width: 100%;
+  accent-color: var(--mint);
+  height: 4px;
+}
+.studio-modal strong {
+  font-weight: 550;
+}
+.studio-modal .job-row p {
+  font-size: 12px;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.studio-modal .job-row img {
+  max-height: 54px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+@media (max-width: 820px) {
+  .studio-head {
+    gap: 3px;
+    padding: 0 7px;
+    height: 48px;
+  }
+  .studio .frame-step,
+  .studio .activity span {
+    display: none !important;
+  }
+  .studio .monitor {
+    padding: 10px;
+    gap: 5px;
+  }
+  .studio .direction {
+    padding: 10px 12px;
+  }
+  .studio .transport {
+    gap: 1px;
+  }
+  .studio :is(.project-title, .activity) span {
+    max-width: 18vw;
+  }
+}
+@media (max-width: 700px) {
+  .studio .workbench {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .studio .monitor {
+    min-height: 230px;
+    flex: 1 0 43dvh;
+  }
+  .studio .direction {
+    min-height: 175px;
+    flex: 0 0 auto;
+    border-left: none;
+    border-top: 1px solid var(--line);
+    overflow: visible;
+    gap: 9px;
+  }
+  .studio .direction textarea.scene-copy {
+    height: 110px;
+  }
+  .studio-head strong {
+    display: none !important;
+  }
+  .studio .project-title span {
+    max-width: 22vw;
+  }
+  .studio-head .project-title {
+    padding-left: 6px !important;
+  }
+  .studio-head button {
+    padding-inline: 5px !important;
+  }
+  .studio .activity span {
+    max-width: 10vw;
+  }
+  .studio .activity:not(:has(svg)):before {
+    content: 'Queue';
+  }
+  .studio .transport output {
+    font-size: 10px;
+  }
+  .studio .transport input {
+    margin: 0 5px;
+  }
+  .studio .tl-root {
+    flex-shrink: 0;
+  }
+}
